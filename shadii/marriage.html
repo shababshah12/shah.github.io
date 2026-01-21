@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(to bottom, #f7f3ea, #ece6d8);
+    overflow-x: hidden;
+}
+section {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+section.active {
+    display: flex;
+}
+
+/* Flaps */
+.bottom-flap {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(to top, #f1efe8, #ffffff);
+    clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    z-index: 1;
+}
+.left-flap,
+.right-flap {
+    transition: transform 0.8s ease-in-out;
+    transform-origin: center;
+}
+
+
+.top-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 55%;
+    background: linear-gradient(to bottom, #e6c96b, #000);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 3s ease-in-out;
+    z-index: 4;
+}
+
+/* OPEN STATE */
+.envelope.open .top-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope::before,
+.envelope::after {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 2px;
+    background: rgba(0,0,0,0.12);
+    top: 50%;
+    left: -10%;
+    z-index: 2;
+}
+
+.envelope::before {
+    transform: rotate(45deg);
+}
+
+.envelope::after {
+    transform: rotate(-45deg);
+}
+
+.card {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    width: calc(100% - 36px);
+    height: 150px;
+    background: #261c1c;
+    border-radius: 6px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    z-index: 0;
+}
+.seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 78px;
+    height: 78px;
+    background: radial-gradient(circle at top, #ffffff, #020201);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 6px 12px rgba(115, 114, 114, 0.35);
+    transition: transform 0.3s ease;
+}
+.seal:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+.caption {
+    position: absolute;
+    bottom: -40px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #4f4f4f;
+}
+
+/* Navigation Buttons */
+.next-btn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 18px;
+    background: #e6c96b;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.next-btn:hover {
+    background: #d4af37;
+}
+
+/* Home Page & Other Sections */
+.container {
+    padding: 20px;
+}
+.hero-image {
+    width: 300px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* Countdown Section */
+.countdown {
+    display: flex;
+    gap: 25px;
+    font-size: 28px;
+}
+.countdown div {
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+.countdown div span {
+    display: block;
+    font-size: 20px;
+    color: #6b6b6b;
+    margin-top: 5px;
+}
+
+/* Scroll Container */
+.scroll-container {
+  height: 100vh;
+  width: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+/* Each section */
+section {
+  scroll-snap-align: start;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+body.lock-scroll {
+    overflow: hidden; /* Prevent scrolling */
+}
+
+#home {
+    background: url('images/pictures2.jpg') no-repeat center center/cover;
+    color: white; /* Optional: to make text readable */
+}
+
+#welcome {
+  background:url('images/pictures3.jpg')
+}
+h3{
+  color: #000000;
+}
+h2{
+  color: #000;
+}
+
+#dates{
+  background:url('images/picture4.jpg')no-repeat center center/cover;
+}
+
+#countdown{
+   background:url('images/picture5.jpg')
+}
+
+h1{
+  color:#09d635
+}
+
+#location{
+  background: url('images/picture6.jpg')no-repeat center center/cover;
+}
+
+#lookingforward{
+  background: url('images/picture7.jpg')no-repeat center center/cover;
+}
+
+h3 {
+  color: #000000;
+}
+
+h2{
+  color: #000000;
+}
+
+h1, h2 {
+    color: #000000 !important;
+}
+
+h4{
+  color: white;
+}
+
+/* Last page only */
+#lookingforward {
+    justify-content: flex-end;   /* Push content to bottom */
+    align-items: flex-start;     /* Push content to left */
+    padding: 30px;
+}
+
+#lookingforward .container {
+    text-align: left;
+    max-width: 600px;
+}
+
+/* ===== ENVELOPE WRAPPER ===== */
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== ENVELOPE BASE ===== */
+/* ===== GREEN ENVELOPE DESIGN ===== */
+.envelope {
+    position: relative;
+    width: 1240px;
+    height: 700px;
+    background: linear-gradient(135deg, #9b9f6e,#fdffdf);
+    border-radius: 12px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+    overflow: hidden;
+}
+
+/* Subtle paper texture */
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 6px 6px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Flaps */
+.flap {
+    position: absolute;
+    background: linear-gradient(135deg, #787a5b, #fdffdf);
+     transition: transform 5s ease-in-out;
+    z-index: 3;
+}
+
+/* Top flap */
+.flap.top {
+    width: 100%;
+    height: 55%;
+    top: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+}
+
+/* Left flap */
+.flap.left {
+    width: 50%;
+    height: 100%;
+    left: 0;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transform-origin: left center;
+}
+
+/* Right flap */
+.flap.right {
+    width: 50%;
+    height: 100%;
+    right: 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    transform-origin: right center;
+}
+
+/* Bottom flap */
+.flap.bottom {
+    width: 100%;
+    height: 45%;
+    bottom: 0;
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    transform-origin: bottom center;
+}
+
+/* Open animation */
+.envelope.open .flap.top {
+    transform: rotateX(-180deg);
+}
+.envelope.open .flap.left {
+    transform: rotateY(-180deg);
+}
+.envelope.open .flap.right {
+    transform: rotateY(180deg);
+}
+.envelope.open .flap.bottom {
+    transform: rotateX(180deg);
+}
+
+/* Content inside envelope */
+.envelope-content {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0; /* start slightly faded */
+    z-index: 3;
+    transition: opacity 4s ease; /* smooth fade-in */
+}
+
+.envelope.open .envelope-content {
+    opacity: 1; /* becomes fully visible when envelope is fully open */
+}
+
+html, body {
+    overflow-x: hidden;  /* Prevent horizontal scroll */
+}
+
+
+/* ===== WAX SEAL ===== */
+.wax-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at top, #f6e27f, #000000);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    font-weight: bold;
+    color: #3b2f00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: inset 0 4px 6px rgba(255,255,255,0.5),
+                0 8px 18px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+}
+
+.wax-seal:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+
+/* Caption */
+.caption {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* ===== FOLD LINES ===== */
+
+.hidden {
+    display: none !important;
+}
+
+.no-scroll {
+    scroll-behavior: auto !important;
+}
+
+
+/* Hide wax seal when envelope opens */
+.envelope.open .wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.envelope.open::before,
+.envelope.open::after {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+</style>
+</head>
+<!-- 1. Welcome Section -->
+<body class="lock-scroll">
+
+<div class="scroll-container">
+
+  <!-- 1. Welcome Section -->
+ <section id="welcome">
+  <div class="envelope-wrapper">
+    <div class="envelope" id="envelope">
+
+      <!-- HOME CONTENT INSIDE ENVELOPE -->
+      <div class="envelope-content" id="envelopeHome">
+        <h1>Wedding Invitation</h1>
+        <h1>Qurat-Ul-Ain & Daniyal Haider</h1>
+        <img src="images/couple.jpg" alt="Happy couple" class="hero-image">
+      </div>
+
+      <!-- Envelope flaps -->
+    <div class="flap back"></div> 
+    <div class="flap left"></div>
+    <div class="flap right"></div>
+    <div class="flap top"></div>
+    <div class="flap bottom"></div>
+
+
+      <!-- Wax seal -->
+      <div class="wax-seal" onclick="openEnvelope()">AD</div>
+
+    </div>
+    <p class="caption">Click to open invitation</p>
+  </div>
+</section>
+
+  <!-- 2. Home Section -->
+  <section id="home" class="hidden">
+    <div class="container">
+      <h3>Request The Pleasure Of Your Company At The Cermony Of Their Wedding
+      <p>Qurat-Ul-Ain &amp; Daniyal Haider</h3>
+      <img src="images/picture1.jpg" alt="Happy couple" class="hero-image">
+    </div>
+  </section>
+
+  <!-- 3. Dates Section -->
+  <section id="dates" class="hidden">
+    <div class="container">
+      <h1>The Big Day</h1>
+      <h2>Saturday, February 7, 2026
+      <p>Ceremony at Twelve'O Clock In The Evening</p>
+      <p>Reception at Two'O Clock</h2>
+    </div>
+  </section>
+
+  <!-- 4. Countdown Section -->
+  <section id="countdown" class="hidden">
+    <div class="countdown">
+      <div>
+        <div id="days">0</div>
+        <span>Days</span>
+      </div>
+      <div>
+        <div id="hours">0</div>
+        <span>Hours</span>
+      </div>
+      <div>
+        <div id="minutes">0</div>
+        <span>Minutes</span>
+      </div>
+      <div>
+        <div id="seconds">0</div>
+        <span>Seconds</span>
+      </div>
+    </div>
+    <div class="caption">Counting down to the big day!</div>
+  </section>
+
+  <!-- 5. Location Section -->
+  <section id="location" class="hidden">
+    <div class="container">
+      <h1>Where We Celebrating!</h1>
+      <h2>Near Banigala LakeView Park</h2>
+
+              <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53107.66545507421!2d73.0708222216797!3d33.703020500000015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfc1b3bb03c213%3A0xd1a5f14ef025be!2sEight%20Brothers%20Farm%20House!5e0!3m2!1sen!2s!4v1768902345579!5m2!1sen!2s" 
+            width="100%"
+            height="400"
+            style="border:0; border-radius:10px;"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+  </section>
+
+  <!-- 6. Looking Forward Section -->
+  <section id="lookingforward" class="hidden">
+    <div class="container">
+      <h4>RSVP
+      <p>Syed Zahid Hussain          
+      <p>Syed Shahrayar Haider       
+      <p>Syed Musa Raza              
+      <p>Syed Shabab Ali   </h4>
+    </div>
+  </section>
+  
+<script>
+
+// Sections & current index
+const sections = document.querySelectorAll('section');
+let currentSection = 0;
+
+// Swipe coordinates
+let startY = 0;
+let endY = 0;
+
+// Envelope open flag
+let envelopeOpened = false;
+
+// Countdown date
+const weddingDate = new Date("2026-02-07T00:00:00").getTime();
+
+// Function to open envelope and go to Home
+
+function openEnvelope() {
+    const envelope = document.getElementById("envelope");
+
+    // Open envelope animation
+    envelope.classList.add("open");
+
+    // After envelope opens
+    setTimeout(() => {
+        document.body.classList.remove("lock-scroll"); // enable scrolling
+        envelopeOpened = true;
+
+        // Reveal all sections
+        document.querySelectorAll("section").forEach(sec =>
+            sec.classList.remove("hidden")
+        );
+
+        // Show HOME inside envelope for 3 seconds
+        setTimeout(() => {
+            currentSection = 1; // move to Home → Dates
+            sections[currentSection].scrollIntoView({ behavior: "smooth" });
+        }, 4500); // 👈 3 seconds delay before next slide
+
+    }, 100); // 👈 envelope open animation time
+}
+
+
+// Swipe detection for mobile
+window.addEventListener('touchstart', (e) => {
+    startY = e.touches[0].clientY;
+});
+
+window.addEventListener('touchend', (e) => {
+    if (!envelopeOpened) return; // Do nothing if envelope not opened
+    endY = e.changedTouches[0].clientY;
+    handleSwipe();
+});
+
+function handleSwipe() {
+    const diff = startY - endY;
+    if (Math.abs(diff) < 50) return; // Ignore small swipes
+
+    if (diff > 0) { // Swipe up
+        if (currentSection < sections.length - 1) currentSection++;
+    } else { // Swipe down
+        if (currentSection > 0) currentSection--;
+    }
+
+    sections[currentSection].scrollIntoView({ behavior: 'smooth' });
+}
+
+
+// Countdown timer function
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    if (distance < 0) {
+        document.querySelector("#countdown .countdown").innerHTML = "<h2>The Wedding Day is Here! 🎉</h2>";
+        return;
+    }
+
+    document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+}
+
+// Start countdown
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+
+</body>
+</html>
